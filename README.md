@@ -41,7 +41,7 @@ Direct link: [elderly_falling_edited_v1.mp4](https://pub-3d45716910b34ddaac4aced
 
 ## Getting started:
 
-1. The screener/reranker service uses a reranking model (`Qwen/Qwen3-VL-Reranker-2B`) to screen streaming chunks. The service is designed to be deployed on a serverless GPUs on modal.com. For first time setup of modal.com service, Follow the [instructions](sense/reranker/README.md) to setup the service.
+1. The screener/reranker service uses a reranking model (`Qwen/Qwen3-VL-Reranker-2B`) to screen streaming chunks. The service is designed to be deployed on a serverless GPUs on modal.com. For first time setup of modal.com service, Follow the [instructions](vaan/reranker/README.md) to setup the service.
 
 ```bash
 make deploy-reranker
@@ -111,7 +111,7 @@ make logs-llm
 6. (optional) start the Demo UI:
 
 ```bash
-python -m sense.demo_service.app
+python -m vaan.demo_service.app
 ```
 
 Open:
@@ -120,7 +120,7 @@ Open:
 If the API is not on `http://localhost:8000`, set:
 
 ```bash
-SENSE_API_BASE="http://<api-host>:<api-port>" python -m sense.demo_service.app
+SENSE_API_BASE="http://<api-host>:<api-port>" python -m vaan.demo_service.app
 ```
 
 Note: All the importat steps are available as make commands. Take a look at the [makefile](makefile) to get an idea of the original commands 
