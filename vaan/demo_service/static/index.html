@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vaan Demo Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel submit-panel">
+        <p class="eyebrow">Vaan Demo Console</p>
+        <h1>Submit Stream Job</h1>
+
+        <form id="submit-form">
+          <label>
+            API Base URL (display only)
+            <input id="api-base-url" value="http://localhost:8000" disabled />
+          </label>
+          <label>
+            Tenant ID
+            <input id="tenant-id" value="t_demo" required />
+          </label>
+          <label>
+            Stream Name
+            <input id="stream-name" value="camera-demo-1" />
+          </label>
+          <label>
+            RTSP URL
+            <input id="rtsp-url" value="rtsp://localhost:8554/cam1" required />
+          </label>
+          <label>
+            Trigger Query
+            <input id="trigger-query" value="person falling" required />
+          </label>
+          <label>
+            Threshold
+            <input id="threshold" type="number" min="0" max="1" step="0.01" value="0.5" required />
+          </label>
+          <label>
+            Webhook URL (optional)
+            <input id="webhook-url" placeholder="http://localhost:5000/hook" />
+          </label>
+          <div class="button-row">
+            <button type="submit" id="submit-btn">Submit</button>
+            <button type="button" id="preview-btn" class="ghost">Load Preview</button>
+          </div>
+        </form>
+        <pre id="response-box">Ready.</pre>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="preview-header">
+          <p class="eyebrow">Live Stream</p>
+          <label>
+            HLS URL
+            <input id="hls-url" value="http://localhost:8888/cam1/index.m3u8" />
+          </label>
+        </div>
+        <div class="video-shell">
+          <video id="video" controls autoplay muted playsinline></video>
+        </div>
+        <p class="note">For RTSP <code>rtsp://localhost:8554/cam1</code>, HLS is usually <code>http://localhost:8888/cam1/index.m3u8</code>.</p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
