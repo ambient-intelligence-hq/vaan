@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (sense.api_service.app)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "sense.api_service.app:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000"
+      ],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Worker (sense.stream_processor.worker)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sense.stream_worker.worker",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "LLM Worker (sense.llm_worker.worker)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sense.llm_worker.worker",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "LLM (sense.llm_worker.llm)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "sense.llm_worker.llm",
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ],
+  "compounds": [
+    {
+      "name": "API + Workers",
+      "configurations": [
+        "API (sense.api_service.app)",
+        "Worker (sense.stream_processor.worker)",
+        "LLM Worker (sense.llm_worker.worker)"
+      ]
+    }
+  ]
+}
