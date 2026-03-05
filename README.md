@@ -120,7 +120,7 @@ Open:
 If the API is not on `http://localhost:8000`, set:
 
 ```bash
-SENSE_API_BASE="http://<api-host>:<api-port>" python -m vaan.demo_service.app
+VAAN_API_BASE="http://<api-host>:<api-port>" python -m vaan.demo_service.app
 ```
 
 Note: All the importat steps are available as make commands. Take a look at the [makefile](makefile) to get an idea of the original commands 
