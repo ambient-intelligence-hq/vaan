@@ -1,0 +1,59 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command:
+      - uvicorn
+      - vaan.api_service.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    env_file:
+      - .env
+    volumes:
+      - ./vaan:/app/vaan
+      - ./config.py:/app/config.py
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  stream_worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command:
+      - python
+      - -m
+      - vaan.stream_worker.worker
+    env_file:
+      - .env
+    environment:
+      STREAM_TMP_DIR: /tmp/streams
+    volumes:
+      - ./vaan:/app/vaan
+      - ./config.py:/app/config.py
+      - stream_tmp:/tmp/streams
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  llm_worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command:
+      - python
+      - -m
+      - vaan.llm_worker.worker
+    env_file:
+      - .env
+    volumes:
+      - ./vaan:/app/vaan
+      - ./config.py:/app/config.py
+    restart: unless-stopped
+
+volumes:
+  stream_tmp:
