@@ -1,16 +1,19 @@
 <h1 align="center">Vaan</h1>
 <p align="center">
-<a href="https://discord.com" target="_blank" rel="noopener noreferrer">
+<a href="https://discord.gg/fdeCaGy5T4" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" alt="Discord">
   </a>
   <img src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/FastAPI-API_Service-009688?logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
+  <a href="https://logeshumapathi.com/blog/2026/03/06/introducing-vaan.html" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Blog-Introducing%20Vaan-yellow?style=flat&logo=ghost&logoColor=white" alt="Introducing Vaan blog post">
+  </a>
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg" alt="AGPL-3.0 License">
   
 </p>
 
+
 Vaan is a live video intelligence system. You describe what you care about in plain English, and Vaan continuously monitors long, always-on video streams to detect those events and send an alert the moment they happen (with the relevant clip).
+
 
 The goal is simple: bring the power of multimodal LLMs to the real world—continuous, real-time video—and make it near real-time, cost-effective, and accessible to everyone.
 
@@ -19,15 +22,19 @@ The events can be complex too, like:
 - Alert me when a person is falling down and does not get up for a while
 - Alert me when santa places the gift in the christmas tree (yes — Santa can’t sneak past this one 😅)
 - Alert me when a wildlife is eating my cat's food
-- When a batsman is hitting a six
+- Alert me when a customer does checkout and leaves without collecting the items
 - when an attempt to score a goal is blocked by the goalkeeper
 - When my brand's logo is displayed on the screen
 - Alert me when the TV is on but nobody’s in the room. (speaking of real-world problems 😄)
 
+Learn more about the system , approach and the limitations in the [Introducing Vaan blog post](https://logeshumapathi.com/blog/2026/03/06/introducing-vaan.html).
 
-Here is a demo of the system in action. This is a simulated live stream of an entrance camera capturing an unfortunate event of an elderly couple falling down.The system alerts the fall with the relevant clip to a discord webhook.
 
-<img src="./assets/elderly_falling_edited_v1.gif" width="800" alt="vaan analysis demo">
+Here is a demo of the system in action. This is a simulated live stream from a video of an entrance camera capturing an unfortunate event of an elderly couple falling down.The system alerts the fall with the relevant clip to a discord webhook.
+
+<p align="center">
+  <img src="./assets/elderly_falling_edited_v1.gif" width="800" alt="vaan analysis demo">
+</p>
 
 Direct link: [elderly_falling_edited_v1.mp4](https://pub-3d45716910b34ddaac4aced54197b940.r2.dev/videos/elderly_falling_edited_v1.mp4)
 
@@ -87,7 +94,6 @@ If using option B, ensure these `.env` values point to reachable external servic
 curl -X POST http://localhost:8000/streams/submit \
   -H "Content-Type: application/json" \
   -d '{
-    "tenant_id": "t_demo",
     "name": "demo-stream",
     "rtsp_url": "rtsp://example.local/live",
     "trigger_queries": [
@@ -130,7 +136,7 @@ Note: All the importat steps are available as make commands. Take a look at the 
 
 The system processes live RTSP streams and emits webhook alerts when configured actions are detected.
 
-![System architecture](docs/diagrams/system_architecture.png)
+![System architecture](assets/system_architecture.png)
 
 ## Processing flow
 
@@ -145,8 +151,8 @@ The system processes live RTSP streams and emits webhook alerts when configured 
 
 - This repository is not production ready yet. Even though we believe the system is scalable. We are working to improve the robustness of the overall system and to add the bells and whistles to make it production ready.
 
-- We found that the threshold of `0.55` for the `Qwen/Qwen3-VL-Reranker-2B` model is a good balance between false positives and false negatives. However, this is a trade-off and you can adjust the threshold to your needs. We recommend to start with a threshold of `0.55` and test with your own data to adjust the threshold.
+- We found that a threshold of 0.55 for the `Qwen/Qwen3-VL-Reranker-2B` model provides a good balance between precision and recall. However, the optimal threshold depends on your use case, so you may want to adjust it based on your requirements. We recommend starting with 0.55 and calibrating it using your own data.
 
-- For the samples we tested, we found that the `Qwen/Qwen3-VL-Reranker-2B` has a narrow decision boundary between `0.5` and `0.55`. We are working to improve this in our next iteration and have more robust screening capabilities. If you are not much worried about the latency and cost, you can try the `Qwen/Qwen3-VL-Reranker-8B` model for better screening capabilities.
+- For the samples we tested, we found that the `Qwen/Qwen3-VL-Reranker-2B` has poor separability between positive and negative cases around `0.5` and `0.55`. We are working to improve this in our next iteration and have more robust screening capabilities. If you are not much worried about the latency and cost, you can try the `Qwen/Qwen3-VL-Reranker-8B` model for better screening capabilities.
 
 - Our tests and demo are carried out with `gemini-3.1-pro-preview` and `gemini-3-flash-preview` models.

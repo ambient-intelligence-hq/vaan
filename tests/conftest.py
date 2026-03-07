@@ -36,7 +36,7 @@ TEST_ENV = {
     "LLM_API_KEY": "test-llm-key",
     "LLM_BASE_URL": "http://localhost:8888",
     "LLM_MODEL": "test-model",
-    "SENSE_API_ROOT_PATH": "",
+    "VAAN_API_ROOT_PATH": "",
 }
 
 
