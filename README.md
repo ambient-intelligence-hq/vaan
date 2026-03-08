@@ -156,3 +156,20 @@ The system processes live RTSP streams and emits webhook alerts when configured 
 - For the samples we tested, we found that the `Qwen/Qwen3-VL-Reranker-2B` has poor separability between positive and negative cases around `0.5` and `0.55`. We are working to improve this in our next iteration and have more robust screening capabilities. If you are not much worried about the latency and cost, you can try the `Qwen/Qwen3-VL-Reranker-8B` model for better screening capabilities.
 
 - Our tests and demo are carried out with `gemini-3.1-pro-preview` and `gemini-3-flash-preview` models.
+
+
+## Future directions
+
+Some of the most exciting future directions are:
+
+- Improve the screener model to achieve better separation between positive and negative examples, while making it more robust to variations in query phrasing, camera angle, and real-world noise.
+- Move the screener closer to the source. Today, the screener is designed to run on serverless infrastructure on Modal, but over time we want it to run nearer to the camera — and eventually on-device where possible.
+- Build systems that are more robust to the messiness of the real world. Real-world environments are noisy, ambiguous, and highly variable, and we want both the screening pipeline and the LLM layer to handle these variations more reliably.
+- Create / curate a benchmark relevant to this problem to reliably evaluate the performance of the systems and future LLMs.
+- System that can anticipate / predict events before they happen.
+
+## Contributing
+
+We understand that this is a highly sensitive problem, which is exactly why we believe in building it in public. If any of these directions are interesting to you, please feel free to contribute to the project or share your thoughts and feedback in github issues or join the discord channel [here](https://discord.gg/fdeCaGy5T4).
+
+Discord channel: [https://discord.gg/fdeCaGy5T4](https://discord.gg/fdeCaGy5T4)
